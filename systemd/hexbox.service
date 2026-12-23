@@ -1,0 +1,13 @@
+[Unit]
+Description=Hexbox v1 test app (Whisplay screen + ambient sound)
+After=sound.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/hexbox
+ExecStart=/usr/bin/python3 /home/pi/hexbox/app.py --audio --vol 0.3
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
