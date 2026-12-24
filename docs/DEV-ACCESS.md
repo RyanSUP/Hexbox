@@ -83,8 +83,8 @@ Everything Hexbox runs lives in `/home/pi/hexbox/` on the Pi.
 | `snakewine.py` | **Snake Wine**: coiled in amber → rising → circling → Ouroboros → back to the jar |
 | `ufo.py` | **UFO**: code → morph → liftoff → space → warp back to code |
 | `couch.py` | **The Uncomfortable Giant Couch**: sitting pretty → slouch → rolling → total defeat → climb back |
-| `soundscape.py` | All four 4-stage soundscapes, and the Knob 1 flourish and timer-end chime sounds |
-| `cues.py` | Soft visual glow for the Knob 1 flourish and the timer finish |
+| `soundscape.py` | All four 4-stage soundscapes, and the timer-end chime sound |
+| `cues.py` | Soft visual glow for the timer finish |
 | `knobux.py` | Knob behavior shared by all worlds, the round overlay cards, and the MUTED and PAUSED pills |
 | `lididle.py` | Lid closed sleep and lid open sunrise |
 | `shapeshifter.py` | Shared drawing helpers, screen size, and fonts |
@@ -136,7 +136,7 @@ Logs: each world writes `~/hexbox/<world>.log` (for example `~/hexbox/ufo.log`).
   sudo systemctl restart hexbox.service
   ```
   Colors for each world live near the top of its file in `PAL_HEX`. Changing those colors is an easy first experiment.
-- **Add your own world.** Copy the world closest to your idea, for example `cp couch.py myworld.py`, and reshape its story and colors. Then add it to the world order in `app.py` (search for `NEXT = `, which lists galaxy, snakewine, ufo, couch) and to the mode choices and launcher in `app.py`, and have your world return the name of the next one, so holding Knob 1 still loops through every world. Give the new world its own soundscape stages in `soundscape.py`.
+- **Add your own world.** Copy the world closest to your idea, for example `cp couch.py myworld.py`, and reshape its story and colors. Then add it to the world order in `app.py` (search for `NEXT = `, which lists galaxy, snakewine, ufo, couch) and to the mode choices and launcher in `app.py`, and have your world return the name of the next one, so clicking Knob 1 still loops through every world. Give the new world its own soundscape stages in `soundscape.py`.
 - **Change the knobs or overlays.** Edit `knobux.py`. All four worlds share it, so one change applies everywhere.
 - **Change the Pico.** `pico/code.py` runs on the Pico H. To update it, plug the Pico into a computer while holding BOOTSEL only if CircuitPython needs reinstalling; otherwise copy the edited `code.py` onto the `CIRCUITPY` drive.
 

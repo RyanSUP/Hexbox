@@ -23,7 +23,7 @@ Everything on screen moves slowly and smoothly, with no flashes or flicker, so i
 
 Every world tells one story that goes all the way around in a full circle. Turn **Knob 1**, or start a focus timer and let it play, and the story drifts smoothly from stage to stage, through its color palettes, and back to where it began. Each world has its own **4-stage soundscape** that moves in sync with the story, so the music changes as the picture does.
 
-Hold **Knob 1** to travel to the next world: **Crystal Galaxy → Snake Wine → UFO → The Uncomfortable Giant Couch → Crystal Galaxy**. Hexbox always opens in Crystal Galaxy.
+Click **Knob 1** to travel to the next world: **Crystal Galaxy → Snake Wine → UFO → The Uncomfortable Giant Couch → Crystal Galaxy**. Hexbox always opens in Crystal Galaxy.
 
 ### UFO: Code → Morph → Liftoff → Space
 
@@ -53,14 +53,15 @@ A **click** is a short press, released in under 0.8 seconds. A **hold** is 0.8 s
 
 | Knob | Turn | Click | Hold |
 |---|---|---|---|
-| **Knob 1 · World & Story** | Scrubs through the world's story and soundscape | A short musical flourish with a soft visual bloom | Next world (0.8 s) |
+| **Knob 1 · World & Story** | Scrubs through the world's story and soundscape | Next world | Nothing |
 | **Knob 2 · Focus Timer** | Picks the focus length while the timer is idle | Start / pause | Reset and unlock the timer (0.8 s) |
 | **Knob 3 · Volume & Mute** | Volume up or down, smoothly | Mute / unmute | Nothing |
 
 ### Knob 1 · World & Story
 - **Turn** to move through the world's story. The same position crossfades its soundscape and sweeps its colors through the world's palettes, so picture and sound always travel together.
-- **Quick click** for a short musical flourish and a soft glow on screen.
-- **Hold** for about 0.8 seconds to switch to the next world. Worlds switch with a smooth fade, and no name label appears.
+- **Click** to switch to the next world. The switch happens as you let go, with no waiting. Worlds switch with a smooth fade, no sound, and no name label appears.
+- **Hold** does nothing extra: a long press switches once, when you let go, just like a click.
+- A click that lands right after you turn Knob 1 is ignored, so turning never changes worlds by accident.
 
 ### Knob 2 · Focus Timer
 - **Turn** while the timer is idle to pick 5, 10, 15, 20, 25, 30, 45 or 60 minutes. It starts at 25. A round card shows the chosen length and the preset dots. Turning never starts the timer.
@@ -179,8 +180,8 @@ The program lives in `/home/pi/hexbox/` on the Pi.
 | `snakewine.py` | Snake Wine world |
 | `ufo.py` | UFO world |
 | `couch.py` | The Uncomfortable Giant Couch world |
-| `soundscape.py` | The 4-stage soundscapes for every world, plus the flourish and timer-end chimes |
-| `cues.py` | The soft visual glow on a Knob 1 click and when a timer finishes |
+| `soundscape.py` | The 4-stage soundscapes for every world, plus the timer-end chime |
+| `cues.py` | The soft visual glow when a timer finishes |
 | `knobux.py` | The knob behavior and everything on screen for the overlays, MUTED and PAUSED pills |
 | `lididle.py` | Lid close sleep and lid open sunrise |
 | `shapeshifter.py`, `crystal.py`, `heart.py`, `app.py` | Shared drawing helpers, fonts, and the launcher |

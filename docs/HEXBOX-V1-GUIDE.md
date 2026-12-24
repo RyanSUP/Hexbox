@@ -24,11 +24,11 @@ A click is a short press, released in under 0.8 seconds. A hold is 0.8 seconds o
 
 | Knob | Turn | Click | Hold |
 |---|---|---|---|
-| **Knob 1 · Story** | Scrubs the world's story and crossfades its soundscape and colors | A short musical flourish with a soft visual bloom | Next world (0.8 s) |
+| **Knob 1 · Story** | Scrubs the world's story and crossfades its soundscape and colors | Next world | Nothing |
 | **Knob 2 · Timer** | Picks the focus length while the timer is idle | Start / pause | Reset the timer (0.8 s) |
 | **Knob 3 · Volume** | Volume up or down, smoothly | Mute / unmute | Nothing |
 
-- **Knob 1 · Story and worlds.** Turning moves through the world's story, and the same position crossfades its two sound beds, sweeps its colors through three palettes, and wakes the glow, motion and sound from rest. A short click plays a short musical flourish with a soft glow on screen. Hold it alone for 0.8 seconds to fade to the next world.
+- **Knob 1 · Story and worlds.** Turning moves through the world's story, and the same position crossfades its two sound beds, sweeps its colors through three palettes, and wakes the glow, motion and sound from rest. Click it to fade to the next world (the switch happens as you let go, with no sound). Holding it does nothing extra: a long press switches once, when you let go. A click right after turning Knob 1 is ignored.
 - **Knob 2 · Focus timer.** While the timer is idle, each click of the turn picks 5, 10, 15, 20, 25, 30, 45 or 60 minutes. It starts at 25. Turning never starts the timer. Click to start, click again to pause, and click to resume. Hold for 0.8 seconds to reset: the timer stops, goes back to the start, and the length can be changed again. Once the timer has started, turning Knob 2 is locked until you reset.
 - **Knob 3 · Volume and mute.** Turn for smooth volume, from silence up to a safe ceiling. It starts at about 55%, so there's room to go up or down. Click to mute, and click again to unmute at the volume you had. Turning it up while muted also unmutes. Holding Knob 3 does nothing.
 
@@ -38,7 +38,7 @@ The timer and volume carry over when you change worlds. In the last 3 seconds of
 
 ## The four worlds
 
-Hold Knob 1 for 0.8 seconds to move to the next world. After the fourth, it loops back to the first. Hexbox always opens in Crystal Galaxy.
+Click Knob 1 to move to the next world. After the fourth, it loops back to the first. Hexbox always opens in Crystal Galaxy.
 
 1. **Crystal Galaxy.** A glowing crystal rests at the start. As the story moves on, it draws into a wireframe mesh ball, then opens out into a galaxy.
 2. **Snake Wine.** A viper rests coiled in a jar of amber wine. It wakes and rises as the view glides in close, circles the glowing center, closes into an Ouroboros ring, and settles back into the jar.
