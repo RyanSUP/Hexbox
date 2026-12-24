@@ -1341,7 +1341,7 @@ def run(a, board, spi, ctx=None):
                     if now - last_turn[k] < MIDTURN_S: continue
                     st.press_t[k] = st.t
                     if k == 'x':
-                        ctl('K1 press (chime on a short release, next scene on hold)')
+                        ctl('K1 press (next scene on release; no chime)')
                     elif k == 'g':
                         ctl('K3 press (mute toggle on a short release; hold does nothing)')
                     else:
@@ -1353,11 +1353,14 @@ def run(a, board, spi, ctx=None):
                             res = st.toggle_timer(); KX.end_release(st); ctl(f'K2 tap {now - k2p["t"]:.2f}s -> timer {res} {st.elapsed:.2f}/{st.length} ({st.phase})')
                         k2p = None
                     if k == 'x' and k1p is not None:
-                        if not k1p['ignore'] and not k1p['held'] and not k1p['combo'] and now - k1p['t'] < KX.K1_HOLD_S:
-                            KX.end_release(st)                       # RYA-13
-                            nm = snd.cue('cue_flourish', .85) if snd else None
-                            CU.trigger_flare(st)
-                            ctl(f'K1 click {now - k1p["t"]:.2f}s -> story-dial flourish {nm} + flare')
+                        if not k1p['ignore'] and not k1p['combo'] and not leaving:   # RYA-14: tap = next scene, on release
+                            k1p['held'] = True; KX.end_release(st)   # RYA-13: switching counts as an interaction
+                            leaving = True; phase = ('out', now)
+                            ctl(f'K1 tap {now - k1p["t"]:.2f}s -> next scene')
+                            try: pygame.mixer.fadeout(int(SS.FADE_OUT_S * 1000))
+                            except Exception: pass
+                        elif k1p['ignore']:
+                            ctl(f'K1 press {now - k1p["t"]:.2f}s ignored (right after a K1 turn)')
                         k1p = None
                     if k == 'g' and k3p is not None:
                         if not k3p['ignore'] and not k3p['combo'] and now - k3p['t'] < KX.K3_HOLD_S:
@@ -1391,10 +1394,7 @@ def run(a, board, spi, ctx=None):
                         if snd: snd.visitor(st)
             if hat_down is not None and not hat_folded and now - hat_down >= SS.HAT_HOLD_S:
                 KX.end_release(st); hat_folded = True; st.start_fold(); ctl('HAT hold -> fold back to the sleeping crystal')
-            if k1p is not None and 'x' in down and not k1p['ignore'] and not k1p['held'] and not k1p['combo'] and now - k1p['t'] >= KX.K1_HOLD_S and not leaving:
-                k1p['held'] = True; KX.end_release(st); leaving = True; phase = ('out', now); ctl(f'K1 hold {now - k1p["t"]:.2f}s -> next scene')
-                try: pygame.mixer.fadeout(int(SS.FADE_OUT_S * 1000))
-                except Exception: pass
+            # RYA-14: no K1 hold action any more (the tap switches on release; holding longer changes nothing)
             if k2p is not None and 'y' in down and not k2p['ignore'] and not k2p['reset'] and not k2p['combo'] and now - k2p['t'] >= K2_HOLD_S:
                 k2p['reset'] = True; st.reset_timer(); KX.end_release(st); ctl(f'K2 hold {now - k2p["t"]:.2f}s -> timer reset (idle, duration {st.length} min unlocked, story -> 0)')
             st.step(dt)

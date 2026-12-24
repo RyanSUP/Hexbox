@@ -3,8 +3,10 @@
 Shared by galaxy.py, snakewine.py, ufo.py and couch.py so all four scenes behave identically.
 
   K1 turn   story + synchronized soundscape (unchanged)
-  K1 click  subtle chime (fires on release of a short press, so a hold never chimes first)
-  K1 hold   (>= K1_HOLD_S, alone)  next scene: galaxy -> snakewine -> ufo -> couch -> galaxy
+  K1 click  next scene on release: galaxy -> snakewine -> ufo -> couch -> galaxy (RYA-14, Dec 23, 2026;
+            no chime / flourish / flare; a long press switches once on release; press within the
+            turn-guard after turning K1 is ignored)
+  K1 hold   nothing extra (no longer switches; the release switches once)
   K2 turn   timer preset (locked while the timer is started)            (unchanged)
   K2 click  start / pause                                              (unchanged)
   K2 hold   reset + unlock                                             (unchanged)
@@ -28,7 +30,7 @@ UI (Dec 23, 2026, Ryan-approved design drafts RYA-4 / 5 / 6 / 7):
 import math, os
 import pygame
 
-K1_HOLD_S = 0.8          # K1 held this long (alone) = next scene; released earlier = click (chime)
+K1_HOLD_S = 0.8          # legacy (RYA-14): K1 no longer has a hold action; a click switches on release
 K3_HOLD_S = 0.8          # K3 held longer than this = hold = no-op; released earlier = click (mute toggle)
 VOL_DEFAULT_NEW = 0.55   # software volume at launch: ~55 % of the safe ceiling, room to go up and down
 VOL_STEP = 20.0          # detents from 0 to full
